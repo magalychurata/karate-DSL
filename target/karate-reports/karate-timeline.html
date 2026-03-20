@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"features\/crearProducto[1:49]","start":1773969362439,"end":1773969364810,"title":"features\/crearProducto[1:49] 20:16:02.439-20:16:04.810 Crear productos mediante identificadores autogenerados","className":"failed"},{"id":2,"group":1,"content":"features\/crearProducto[2:62]","start":1773969364980,"end":1773969366306,"title":"features\/crearProducto[2:62] 20:16:04.980-20:16:06.306 Crear y consultar producto"},{"id":3,"group":1,"content":"features\/listarProducto[1:38]","start":1773969369027,"end":1773969369102,"title":"features\/listarProducto[1:38] 20:16:09.027-20:16:09.102 listar productos con query param"},{"id":4,"group":1,"content":"features\/listarProductoTokenCas[1:17]","start":1773969369552,"end":1773969369689,"title":"features\/listarProductoTokenCas[1:17] 20:16:09.552-20:16:09.689 listar productos utilizando en la cabecera token cas"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
